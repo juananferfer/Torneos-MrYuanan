@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneo Normal - Gestor de Torneos</title>
+  <link rel="stylesheet" href="../../css/normal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="../../config/users.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <script>
+    const role = sessionStorage.getItem('tournament_role');
+    if (!role || (role !== 'all' && role !== 'normal')) {
+      alert('Acceso no autorizado a Torneo Normal.');
+      window.location.href = '../../index.html';
+    }
+  </script>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="home-link" title="Volver al inicio">
+        <img src="../../imagenes/miFoto.png" alt="Logo" class="brand-logo">
+      </a>
+      <div class="brand-title">TORNEO NORMAL</div>
+    </div>
+    <a href="../../index.html" class="button secondary small-btn">Volver al Inicio</a>
+  </header>
+
+  <main class="container">
+    <section id="setup" class="panel hero">
+      <span class="eyebrow">NUEVO TORNEO</span>
+      <h1>Torneo normal</h1>
+      <p class="muted">Introduce el número de jugadores (rondas automáticas). Puntuación de 0 a 3 puntos por ronda.</p>
+
+      <label for="count">Número de jugadores (2 a 64)</label>
+      <div class="count-row">
+        <input type="number" id="count" min="2" max="64" value="6">
+        <button type="button" class="button secondary" id="generateFields">Crear campos</button>
+      </div>
+
+      <p id="roundsInfo" class="muted small" style="margin-top: 10px; color: var(--gold); font-weight: 600;"></p>
+
+      <div id="nameFields" class="name-grid"></div>
+      <p id="setupError" class="error" aria-live="polite"></p>
+      <button class="button primary full" id="startTournament">Crear torneo y sortear Ronda 1</button>
+    </section>
+
+    <section id="tournament" hidden>
+      <div class="dashboard-head">
+        <div>
+          <span class="eyebrow">TORNEO EN CURSO</span>
+          <h1 id="roundTitle">Ronda 1</h1>
+          <p class="muted" id="tournamentInfo"></p>
+        </div>
+        <button class="button secondary" id="newTournament">Reiniciar torneo</button>
+      </div>
+
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">ENFRENTAMIENTOS</span>
+            <h2 id="matchesTitle">Ronda 1</h2>
+          </div>
+          <span class="pill" id="roundPoints">Puntuación 0 a 3</span>
+        </div>
+        <div id="roundHistory"></div>
+
+        <form id="resultsForm" class="results-form">
+          <h3>Introduce los puntos de cada jugador</h3>
+          <p class="muted small">Asigna los puntos obtenidos (0 a 3).</p>
+          <div id="scoreInputs"></div>
+          <button class="button primary full" type="submit" id="saveResults">Guardar resultados de la ronda</button>
+        </form>
+
+        <div id="finishedMessage" class="finished" hidden>
+          <h2>¡Torneo finalizado!</h2>
+          <p>Ya puedes consultar la clasificación definitiva.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">CLASIFICACIÓN</span>
+            <h2 id="rankingTitle">Puntuación actual</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="rankingHead"></tr>
+            </thead>
+            <tbody id="rankingBody"></tbody>
+          </table>
+        </div>
+        <p class="footnote">La clasificación se ordena por Puntos totales acumulados y porcentaje sobre el máximo posible.</p>
+      </section>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Torneo Normal · Gestor de Torneos</div>
+      <div style="margin-top: 8px; display: flex; justify-content: center; gap: 18px; align-items: center;">
+        <a href="https://instagram.com/fdz_juan.a" target="_blank" style="color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px;">
+          <i class="fa-brands fa-instagram" style="color: var(--gold);"></i> @fdz_juan.a
+        </a>
+        <a href="tel:+34000000000" style="color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px;">
+          <i class="fa-solid fa-phone" style="color: var(--gold);"></i> Contacto
+        </a>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

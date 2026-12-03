@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Torneos - Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="config/users.js"></script>
+  </head>
+
+  <body>
+    <!-- Autenticación por Código -->
+    <div id="loginOverlay"
+      style="position: fixed; inset: 0; background: rgba(10, 14, 21, 0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;">
+      <div class="panel" style="width: 100%; max-width: 420px; text-align: center;">
+        <img src="imagenes/miFoto.png" alt="Logo"
+          style="width: 60px; height: 60px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--line);">
+        <div style="text-align: center; width: 100%;">
+          <span class="eyebrow" style="display: inline-block;">ACCESO RESTRINGIDO</span>
+        </div>
+        <h2>Introduce tu código de acceso</h2>
+        <p class="muted small" style="margin-bottom: 20px;">Introduce el código asignado para entrar al gestor de torneos.</p>
+
+        <form id="loginForm">
+          <input type="password" id="accessCode" placeholder="Código de acceso (ej. ADMIN2026)"
+            style="text-align: center; font-size: 18px; letter-spacing: 2px;" required autofocus>
+          <p id="loginError" class="error" style="margin-top: 10px; min-height: 20px;"></p>
+          <button type="submit" class="button primary full" style="margin-top: 15px;">Acceder al sistema</button>
+        </form>
+      </div>
+    </div>
+    <!-- Pagina Principal -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="imagenes/miFoto.png" alt="Logo" class="brand-logo">
+        <div class="brand-title">GESTOR DE TORNEOS</div>
+      </div>
+      <div id="userInfo" class="pill" style="display: none;"></div>
+    </header>
+
+    <main class="container">
+      <section class="panel hero">
+        <span class="eyebrow">SELECCIÓN DE FORMATO</span>
+        <h1>¿Qué tipo de torneo quieres organizar?</h1>
+        <p class="muted">Elige el sistema de competición .</p>
+
+        <div class="mode-grid">
+          <a href="torneos/normal/index.html" id="cardNormal" class="mode-card">
+            <span class="mode-badge">CLÁSICO</span>
+            <h2>Torneo Normal</h2>
+            <p class="muted small">Rondas automáticas. <br> 
+                                  Puntuación libre (0 a 3 puntos).</p>
+            <span class="button primary full">Entrar a Torneo Normal</span>
+          </a>
+
+          <a href="torneos/suizo/index.html" id="cardSuizo" class="mode-card">
+            <span class="mode-badge gold">ESTRATÉGICO</span>
+            <h2>Torneo Suizo</h2>
+            <p class="muted small">Rondas automáticas. <br> 
+                                  Puntuación estricta de 1 o 0.</p>
+            <span class="button secondary full">Entrar a Torneo Suizo</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div>&copy; 2026 Gestor de Torneos · Todos los derechos reservados</div>
+        <div style="margin-top: 8px; display: flex; justify-content: center; gap: 18px; align-items: center;">
+          <a href="https://www.instagram.com/fdz_juan.a" target="_blank" style="color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-brands fa-instagram" style="color: var(--gold);"></i> @fdz_juan.a
+          </a>
+          <a href="tel:+34673787254" style="color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-phone" style="color: var(--gold);"></i> Contacto
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedUser = sessionStorage.getItem('tournament_user');
+        const savedRole = sessionStorage.getItem('tournament_role');
+
+        if (savedUser && USERS_CONFIG[savedUser]) {
+          applyAccess(savedUser, USERS_CONFIG[savedUser].name, savedRole);
+        }
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('accessCode').value.trim();
+        const userObj = USERS_CONFIG[code];
+
+        if (userObj) {
+          sessionStorage.setItem('tournament_user', code);
+          sessionStorage.setItem('tournament_role', userObj.role);
+          applyAccess(code, userObj.name, userObj.role);
+        } else {
+          document.getElementById('loginError').textContent = 'Código incorrecto. Comprueba tus datos.';
+          document.getElementById('accessCode').value = '';
+          document.getElementById('accessCode').focus();
+        }
+      });
+
+      function applyAccess(code, name, role) {
+        document.getElementById('loginOverlay').style.display = 'none';
+        const userBadge = document.getElementById('userInfo');
+        userBadge.textContent = `Sesión: ${name}`;
+        userBadge.style.display = 'block';
+
+        const cardNormal = document.getElementById('cardNormal');
+        const cardSuizo = document.getElementById('cardSuizo');
+
+        if (role === 'suizo') {
+          cardNormal.classList.add('disabled');
+          cardNormal.removeAttribute('href');
+        } else if (role === 'normal') {
+          cardSuizo.classList.add('disabled');
+          cardSuizo.removeAttribute('href');
+        }
+      }
+    </script>
+  </body>
+</html>
